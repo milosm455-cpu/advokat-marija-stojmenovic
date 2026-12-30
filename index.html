@@ -290,7 +290,7 @@
       <sc-if value="{{ wideHeader }}" hint-placeholder-val="{{ true }}">
         <nav style="flex:1;justify-content:center;display:flex;align-items:center;gap:36px;font-size:13px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;white-space:nowrap">
           <sc-for list="{{ menuLinks }}" as="l" hint-placeholder-count="3">
-            <a href="{{ l.href }}" style="color:{{ l.color }};text-decoration:none;padding:{{ l.pad }};border:{{ l.bd }};background:{{ l.bg }};transition:background .25s ease,color .25s ease" style-hover="{{ l.hov }}">{{ l.label }}</a>
+            <a href="#{{ l.id }}" style="color:{{ l.color }};text-decoration:none;padding:{{ l.pad }};border:{{ l.bd }};background:{{ l.bg }};transition:background .25s ease,color .25s ease" style-hover="{{ l.hov }}">{{ l.label }}</a>
           </sc-for>
         </nav>
         <span data-notr="1" aria-label="Pismo" style="display:flex;align-items:center;gap:0;padding:2px;border:1px solid rgba(184,153,106,.7);background:rgba(251,248,243,.7);font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap">
@@ -307,7 +307,7 @@
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
       <nav style="background:rgba(251,248,243,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #E3D8C8;border-top:0;display:flex;flex-direction:column;box-shadow:0 20px 40px rgba(60,35,30,.14)">
         <sc-for list="{{ menuLinks }}" as="l" hint-placeholder-count="3">
-          <a href="{{ l.href }}" sc-camel-on-click="{{ closeMenu }}" style="padding:16px 22px;color:#2F2C2A;text-decoration:none;font-family:'Playfair Display',serif;font-size:21px;border-bottom:1px solid #EDE4D6">{{ l.label }}</a>
+          <a href="#{{ l.id }}" sc-camel-on-click="{{ closeMenu }}" style="padding:16px 22px;color:#2F2C2A;text-decoration:none;font-family:'Playfair Display',serif;font-size:21px;border-bottom:1px solid #EDE4D6">{{ l.label }}</a>
         </sc-for>
         <span data-notr="1" aria-label="Pismo" style="margin:16px 22px;align-self:flex-start;display:flex;align-items:center;gap:0;padding:2px;border:1px solid rgba(184,153,106,.7);font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap">
             <button type="button" sc-camel-on-click="{{ setLat }}" aria-pressed="{{ latOn }}" title="Latinica" style="all:unset;cursor:pointer;padding:7px 12px;color:{{ latC }};background:{{ latBg }};transition:background .2s ease,color .2s ease" style-hover="{{ latH }}">Lat</button>
@@ -906,7 +906,7 @@ class Component extends DCLogic {
       menuIcon: this.state.menu ? 'M6.758 17.243L12.001 12m5.243-5.243L12 12m0 0L6.758 6.757M12.001 12l5.243 5.243' : 'M3 5h18M3 12h18M3 19h18',
       toggleMenu: () => this.setState(s => ({ menu: !s.menu })),
       closeMenu: () => this.setState({ menu: false }),
-      menuLinks: [{ href: '#oblasti', label: 'Oblasti' }, { href: '#o-meni', label: 'O advokatu' }, { href: '#kontakt', label: 'Kontakt' }].map(l => ({ ...l, color: l.btn ? '#6B1E2C' : '#2F2C2A', pad: l.btn ? '11px 20px' : '0', bd: l.btn ? '1px solid #d4b46e' : '0', bg: l.btn ? 'rgba(60,35,30,.55)' : 'transparent', hov: l.btn ? 'background:#6B1E2C;color:#fff' : 'color:#6B1E2C' })),
+      menuLinks: [{ id: 'oblasti', label: 'Oblasti' }, { id: 'o-meni', label: 'O advokatu' }, { id: 'kontakt', label: 'Kontakt' }].map(l => ({ ...l, color: l.btn ? '#6B1E2C' : '#2F2C2A', pad: l.btn ? '11px 20px' : '0', bd: l.btn ? '1px solid #d4b46e' : '0', bg: l.btn ? 'rgba(60,35,30,.55)' : 'transparent', hov: l.btn ? 'background:#6B1E2C;color:#fff' : 'color:#6B1E2C' })),
       areas: areasV, curArea: areas[Math.max(0, aSel)], areaGrid: nA ? '1fr' : 'minmax(0,5fr) minmax(0,7fr)', faq, faqTabs, steps, firstSteps,
       fabVis: st.fab ? 'visible' : 'hidden', fabPe: st.fab ? 'auto' : 'none', fabO: st.fab ? '1' : '0', fabT: st.fab ? 'none' : 'translateY(10px) scale(.96)',
       fabDelay0: st.fab ? '.08s' : '0s', fabDelay1: st.fab ? '.04s' : '0s', fabDelay2: '0s',
